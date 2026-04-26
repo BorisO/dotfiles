@@ -1,0 +1,7 @@
+cask "gcloud-cli"
+cask "spotify"
+cask "visual-studio-code"
+
+{{- if eq .containerRuntime "docker" }}
+cask "docker-desktop"
+{{- end }}

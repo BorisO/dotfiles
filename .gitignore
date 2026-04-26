@@ -1,0 +1,4 @@
+.DS_Store
+Brewfile.lock.json
+*.swp
+chezmoi.toml.local

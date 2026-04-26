@@ -1,0 +1,5 @@
+README.md
+{{- if not .isWorkMachine }}
+.zsh/functions/ad-get-group-members
+.zsh/functions/ad-get-users-groups
+{{- end }}

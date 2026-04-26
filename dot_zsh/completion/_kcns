@@ -1,0 +1,5 @@
+#compdef kcns
+
+local -a namespaces
+namespaces=(${(f)"$(kubectl get ns --no-headers 2>/dev/null | awk '{print $1}')"})
+_describe 'namespace' namespaces

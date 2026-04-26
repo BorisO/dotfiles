@@ -1,0 +1,5 @@
+#!/bin/sh
+# bundles hash: {{ include "dot_vimrc.bundles" | sha256sum }}
+set -eu
+command -v vim >/dev/null || exit 0
+vim -es -u "${HOME}/.vimrc" -U NONE -i NONE +PlugInstall +PlugClean! +qall || true

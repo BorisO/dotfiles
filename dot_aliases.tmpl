@@ -1,0 +1,36 @@
+# Unix
+alias ll="ls -al"
+alias ln="ln -v"
+alias mkdir="mkdir -p"
+alias e="$EDITOR"
+alias v="$VISUAL"
+
+# Bundler
+alias b="bundle"
+
+# Rails
+alias migrate="bin/rails db:migrate db:rollback && bin/rails db:migrate db:test:prepare"
+alias s="rspec"
+
+# Pretty print the path
+alias path='echo $PATH | tr -s ":" "\n"'
+
+# Personal
+alias uuid="cat * | grep \"uid\" | awk '{print \$3}' | sed 's/[^0-9]*//g' | sort -nr | head -n 2 | tail -n 1"
+alias currbranch="git rev-parse --abbrev-ref HEAD"
+alias helmdelete="helm delete --purge \$(helm list | tail -n 1 | awk '{ print \$1 }')"
+alias h="helm"
+alias k='kubectl'
+alias gpb='git push -u origin `currbranch`'
+alias clgrep="grep -Iir --exclude-dir='.[^.]*'"
+alias certinfo='f() { echo | openssl s_client -showcerts -servername $1 -connect $1:443 2>/dev/null | openssl x509 -inform pem -noout -text};f'
+alias dfimage="docker run -v /var/run/docker.sock:/var/run/docker.sock --rm alpine/dfimage"
+alias tf="terraform"
+
+{{- if eq .chezmoi.os "darwin" }}
+# macOS-only
+alias tf11="/usr/local/opt/terraform@0.11/bin/terraform"
+alias tf12="/usr/local/opt/terraform/bin/terraform"
+alias cleardnscache='sudo killall -HUP mDNSResponder'
+alias restartsound='sudo launchctl stop com.apple.audio.coreaudiod && sudo launchctl start com.apple.audio.coreaudiod'
+{{- end }}
