@@ -1,13 +1,24 @@
 #!/bin/sh
 set -eu
+
+{{- if eq .chezmoi.os "darwin" }}
+{{-   if eq .chezmoi.arch "arm64" }}
+[ -x /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv)"
+{{-   else }}
+[ -x /usr/local/bin/brew ] && eval "$(/usr/local/bin/brew shellenv)"
+{{-   end }}
+{{- else if eq .chezmoi.os "linux" }}
+[ -x /home/linuxbrew/.linuxbrew/bin/brew ] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+{{- end }}
+
 command -v brew >/dev/null 2>&1 || { echo "brew not found, skipping package install"; exit 0; }
 
-brew bundle --no-lock --file=/dev/stdin <<'EOF'
+brew bundle --file=/dev/stdin <<'EOF'
 {{ includeTemplate "Brewfile" . }}
 EOF
 
 {{- if eq .chezmoi.os "darwin" }}
-brew bundle --no-lock --file=/dev/stdin <<'EOF'
+brew bundle --file=/dev/stdin <<'EOF'
 {{ includeTemplate "Brewfile.darwin" . }}
 EOF
 {{- end }}

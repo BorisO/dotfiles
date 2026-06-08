@@ -1,12 +1,12 @@
 # ensure dotfiles bin directory is loaded first
 {{- if eq .chezmoi.os "darwin" }}
 {{-   if eq .chezmoi.arch "arm64" }}
-PATH="$HOME/.bin:/usr/local/sbin:/opt/homebrew/bin:${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
+PATH="$HOME/.bin:$HOME/bin:/usr/local/sbin:/opt/homebrew/bin:${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 {{-   else }}
-PATH="$HOME/.bin:/usr/local/sbin:/usr/local/bin:${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
+PATH="$HOME/.bin:$HOME/bin:/usr/local/sbin:/usr/local/bin:${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 {{-   end }}
 {{- else if eq .chezmoi.os "linux" }}
-PATH="$HOME/.bin:/usr/local/sbin:/home/linuxbrew/.linuxbrew/bin:${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
+PATH="$HOME/.bin:$HOME/bin:/usr/local/sbin:/home/linuxbrew/.linuxbrew/bin:${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 {{- end }}
 
 # Try loading ASDF from the regular home dir location

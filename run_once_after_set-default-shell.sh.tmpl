@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+
+{{- if eq .chezmoi.os "linux" }}
+[ -x /home/linuxbrew/.linuxbrew/bin/brew ] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+{{- end }}
+
+ZSH_PATH="$(command -v zsh || true)"
+[ -n "$ZSH_PATH" ] || { echo "zsh not installed, skipping default-shell switch"; exit 0; }
+
+CURRENT_SHELL="$(getent passwd "$USER" 2>/dev/null | cut -d: -f7 || echo "$SHELL")"
+[ "$CURRENT_SHELL" = "$ZSH_PATH" ] && exit 0
+
+if ! grep -qxF "$ZSH_PATH" /etc/shells 2>/dev/null; then
+    echo "Adding $ZSH_PATH to /etc/shells (sudo)..."
+    echo "$ZSH_PATH" | sudo tee -a /etc/shells >/dev/null
+fi
+
+echo "Switching login shell to $ZSH_PATH..."
+chsh -s "$ZSH_PATH" || echo "chsh failed; run manually: chsh -s $ZSH_PATH"
