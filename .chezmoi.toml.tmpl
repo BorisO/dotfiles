@@ -2,6 +2,7 @@
 {{- $email := promptStringOnce . "email" "Git user.email" -}}
 {{- $isWorkMachine := promptBoolOnce . "isWorkMachine" "Is this a work machine? (enables AD lookup helpers, jira plugin, future work-only content)" false -}}
 {{- $containerRuntime := promptChoiceOnce . "containerRuntime" "Container runtime to install via brew" (list "docker" "podman" "none") "docker" -}}
+{{- $adDomain := promptStringOnce . "adDomain" "Active Directory domain path for ad-* helpers (blank to skip)" "" -}}
 {{- $isWsl := and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
 
 [data]
@@ -9,4 +10,5 @@
     email = {{ $email | quote }}
     isWorkMachine = {{ $isWorkMachine }}
     containerRuntime = {{ $containerRuntime | quote }}
+    adDomain = {{ $adDomain | quote }}
     isWsl = {{ $isWsl }}

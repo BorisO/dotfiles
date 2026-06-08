@@ -2,3 +2,4 @@
 Brewfile.lock.json
 *.swp
 chezmoi.toml.local
+.claude/settings.local.json
