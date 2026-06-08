@@ -5,18 +5,10 @@ alias mkdir="mkdir -p"
 alias e="$EDITOR"
 alias v="$VISUAL"
 
-# Bundler
-alias b="bundle"
-
-# Rails
-alias migrate="bin/rails db:migrate db:rollback && bin/rails db:migrate db:test:prepare"
-alias s="rspec"
-
 # Pretty print the path
 alias path='echo $PATH | tr -s ":" "\n"'
 
 # Personal
-alias uuid="cat * | grep \"uid\" | awk '{print \$3}' | sed 's/[^0-9]*//g' | sort -nr | head -n 2 | tail -n 1"
 alias currbranch="git rev-parse --abbrev-ref HEAD"
 alias helmdelete="helm delete --purge \$(helm list | tail -n 1 | awk '{ print \$1 }')"
 alias h="helm"
@@ -29,8 +21,6 @@ alias tf="terraform"
 
 {{- if eq .chezmoi.os "darwin" }}
 # macOS-only
-alias tf11="/usr/local/opt/terraform@0.11/bin/terraform"
-alias tf12="/usr/local/opt/terraform/bin/terraform"
 alias cleardnscache='sudo killall -HUP mDNSResponder'
 alias restartsound='sudo launchctl stop com.apple.audio.coreaudiod && sudo launchctl start com.apple.audio.coreaudiod'
 {{- end }}

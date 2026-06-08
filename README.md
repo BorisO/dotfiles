@@ -16,9 +16,9 @@ Personal dotfiles managed with [chezmoi](https://chezmoi.io).
 
 - Zsh config (oh-my-zsh + powerlevel10k, modular configs under `.zsh/configs`)
 - Vim config (vim-plug, ftplugins)
-- Git config + global ignore + commit template + shared git_template hooks
+- Git config + global ignore + commit template
 - Small `bin/` of helper scripts
-- tmux, psql, ctags, rspec, asdf, gem defaults
+- tmux, psql defaults
 - Homebrew packages (`.chezmoitemplates/Brewfile` + `Brewfile.darwin`)
 
 External dependencies (oh-my-zsh, powerlevel10k, vim-plug) are fetched
