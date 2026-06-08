@@ -17,35 +17,27 @@ call plug#begin('~/.vim/bundle')
 " Define bundles via Github repos
 Plug 'christoomey/vim-run-interactive'
 
-" Use the brew-managed fzf if available; otherwise install via vim-plug
+" fzf binary + base Vim integration come from Homebrew (see Brewfile).
+" Point Vim at the brew-managed fzf dir so its runtime files load.
 if isdirectory("/opt/homebrew/opt/fzf")
   Plug '/opt/homebrew/opt/fzf'
 elseif isdirectory("/usr/local/opt/fzf")
   Plug '/usr/local/opt/fzf'
-elseif isdirectory(expand("/home/linuxbrew/.linuxbrew/opt/fzf"))
+elseif isdirectory("/home/linuxbrew/.linuxbrew/opt/fzf")
   Plug '/home/linuxbrew/.linuxbrew/opt/fzf'
-else
-  Plug 'junegunn/fzf', { 'dir': '~/.fzf', 'do': './install --all' }
 endif
 
+" fzf.vim (the :Files / :Ag commands) is a separate plugin, not part of brew fzf
 Plug 'junegunn/fzf.vim'
-Plug 'elixir-lang/vim-elixir'
 Plug 'fatih/vim-go'
 Plug 'janko-m/vim-test'
-Plug 'pangloss/vim-javascript'
 Plug 'pbrisbin/vim-mkdir'
-Plug 'slim-template/vim-slim'
-Plug 'tpope/vim-bundler'
-Plug 'tpope/vim-endwise'
 Plug 'tpope/vim-eunuch'
 Plug 'tpope/vim-fugitive'
 Plug 'tpope/vim-projectionist'
-Plug 'tpope/vim-rails'
-Plug 'tpope/vim-rake'
 Plug 'tpope/vim-repeat'
 Plug 'tpope/vim-rhubarb'
 Plug 'tpope/vim-surround'
-Plug 'vim-ruby/vim-ruby'
 Plug 'vim-scripts/tComment'
 
 if g:has_async

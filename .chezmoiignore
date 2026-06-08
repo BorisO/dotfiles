@@ -1,4 +1,5 @@
 README.md
+CLAUDE.md
 {{- if or (not .isWorkMachine) (not (dig "adDomain" "" .)) }}
 .zsh/functions/ad-get-group-members
 .zsh/functions/ad-get-users-groups
